@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>KG / Meter / Yard 换算器</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <section class="app" aria-label="KG Meter Yard 换算器">
+        <header class="app-header">
+          <div>
+            <h1>KG / Meter / Yard 换算器</h1>
+            <p>数量、条数、KG价、米价、码价一页换算。</p>
+          </div>
+          <div class="mark" aria-hidden="true">
+            <span>KG</span>
+            <span>M</span>
+            <span>YD</span>
+          </div>
+        </header>
+
+        <section class="settings" aria-label="基础参数">
+          <label class="field">
+            <span>量化值 (Meter/KG)</span>
+            <input id="rateInput" inputmode="decimal" autocomplete="off" value="1" />
+          </label>
+          <label class="field">
+            <span>参考条重 (KG/条)</span>
+            <input id="pieceWeightInput" inputmode="decimal" autocomplete="off" placeholder="可选" />
+          </label>
+        </section>
+
+        <nav class="tabs" aria-label="换算类型">
+          <button class="tab is-active" type="button" data-tab="quantity">数量换算</button>
+          <button class="tab" type="button" data-tab="price">价格换算</button>
+        </nav>
+
+        <section id="quantityPanel" class="panel is-active" aria-label="数量换算">
+          <div class="grid">
+            <label class="field">
+              <span>KG</span>
+              <input id="kgInput" inputmode="decimal" autocomplete="off" placeholder="例如 5kg" />
+            </label>
+            <label class="field">
+              <span>Meter</span>
+              <input id="meterInput" inputmode="decimal" autocomplete="off" placeholder="例如 16.5m" />
+            </label>
+            <label class="field">
+              <span>Yard</span>
+              <input id="yardInput" inputmode="decimal" autocomplete="off" placeholder="例如 18yard" />
+            </label>
+            <label class="field">
+              <span>理论条数</span>
+              <input id="pieceCountInput" readonly />
+            </label>
+          </div>
+        </section>
+
+        <section id="pricePanel" class="panel" aria-label="价格换算">
+          <div class="grid">
+            <label class="field">
+              <span>价格类型</span>
+              <select id="priceTypeInput">
+                <option value="bulkKg">大货KG价</option>
+                <option value="netKg">净布KG价</option>
+                <option value="netMeter">净布米价</option>
+              </select>
+            </label>
+            <label class="field">
+              <span>输入价格</span>
+              <input id="priceInput" inputmode="decimal" autocomplete="off" placeholder="例如 26" />
+            </label>
+            <label class="field">
+              <span>KG价</span>
+              <input id="kgPriceInput" readonly />
+            </label>
+            <label class="field">
+              <span>米价</span>
+              <input id="meterPriceInput" readonly />
+            </label>
+            <label class="field">
+              <span>码价</span>
+              <input id="yardPriceInput" readonly />
+            </label>
+          </div>
+        </section>
+
+        <footer class="actions">
+          <output id="status" aria-live="polite"></output>
+          <div>
+            <button id="copyButton" class="secondary" type="button">复制结果</button>
+            <button id="clearButton" class="secondary" type="button">清空</button>
+          </div>
+        </footer>
+      </section>
+    </main>
+    <script src="./app.js"></script>
+  </body>
+</html>
